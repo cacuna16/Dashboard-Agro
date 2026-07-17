@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Executive palette. Deep institutional navy + a restrained set of data-viz
+ * hues tuned to read cleanly in both light and dark environments.
+ */
+@layer base {
+  :root {
+    --font-sans: "Inter", system-ui, sans-serif;
+    --radius: 0.75rem;
+
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --surface: 0 0% 100%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 42%;
+
+    --primary: 222 47% 20%;
+    --primary-foreground: 210 40% 98%;
+
+    --accent: 199 89% 41%;
+    --accent-foreground: 0 0% 100%;
+
+    --positive: 158 64% 39%;
+    --negative: 0 72% 51%;
+    --warning: 38 92% 50%;
+
+    --border: 214 25% 89%;
+    --input: 214 25% 89%;
+    --ring: 199 89% 45%;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --surface: 222 40% 10%;
+
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 96%;
+
+    --muted: 217 33% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --primary: 210 40% 96%;
+    --primary-foreground: 222 47% 11%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 8%;
+
+    --positive: 158 64% 45%;
+    --negative: 0 72% 58%;
+    --warning: 38 92% 55%;
+
+    --border: 217 30% 20%;
+    --input: 217 30% 20%;
+    --ring: 199 89% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+  }
+
+  /* Tabular numerals for all financial figures. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .glass {
+    background-color: hsl(var(--surface) / 0.8);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Recharts overrides so charts inherit the theme cleanly. */
+.recharts-cartesian-axis-tick text,
+.recharts-polar-angle-axis-tick text {
+  fill: hsl(var(--muted-foreground));
+  font-size: 11px;
+}
+.recharts-cartesian-grid line {
+  stroke: hsl(var(--border));
+  opacity: 0.6;
+}
+.recharts-tooltip-wrapper:focus {
+  outline: none;
+}
